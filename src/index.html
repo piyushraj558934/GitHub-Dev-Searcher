@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevDetect // GitHub Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="input.css">
+</head>
+<body class="bg-[#141d2f] text-white min-h-screen flex flex-col items-center p-8">
+
+    <div class="w-full max-w-[600px]">
+        <h1 class="text-3xl font-bold mb-8 text-center text-blue-500 tracking-tight">devdetect.</h1>
+
+        <div class="bg-[#1e2a47] rounded-2xl p-2 flex items-center shadow-xl mb-6 border border-gray-700">
+            <input type="text" id="input" placeholder="Enter a GitHub username..." 
+                class="bg-transparent flex-1 px-4 outline-none text-sm placeholder-gray-400">
+            <button id="btn-search" class="bg-blue-600 hover:bg-blue-500 px-6 py-2.5 rounded-xl font-bold transition-all active:scale-95">
+                Search
+            </button>
+        </div>
+
+        <div id="skeleton" class="bg-[#1e2a47] rounded-2xl p-8 shadow-2xl hidden border border-gray-700">
+            <div class="flex gap-6 items-center mb-8">
+                <div class="w-20 h-20 rounded-full bg-gray-700 shimmer"></div>
+                <div class="flex-1">
+                    <div class="h-5 bg-gray-700 rounded w-3/4 shimmer mb-3"></div>
+                    <div class="h-3 bg-gray-700 rounded w-1/2 shimmer"></div>
+                </div>
+            </div>
+            <div class="h-4 bg-gray-700 rounded w-full shimmer mb-3"></div>
+            <div class="h-4 bg-gray-700 rounded w-5/6 shimmer mb-8"></div>
+            <div class="h-20 bg-[#141d2f] rounded-xl shimmer"></div>
+        </div>
+
+        <main id="user-card" class="bg-[#1e2a47] rounded-2xl p-8 shadow-2xl border border-gray-700 hidden">
+            <header class="flex gap-6 items-center mb-6">
+                <img id="avatar" src="" alt="Profile" class="w-20 h-20 rounded-full border-2 border-blue-500 object-cover">
+                <div>
+                    <h2 id="name" class="text-2xl font-bold"></h2>
+                    <p id="user-link" class="text-blue-400 font-medium"></p>
+                    <p id="date" class="text-xs text-gray-400 mt-1"></p>
+                </div>
+            </header>
+
+            <p id="bio" class="text-gray-300 text-sm mb-8 leading-relaxed italic"></p>
+
+            <div class="bg-[#141d2f] rounded-xl p-6 flex justify-between text-center mb-8 border border-gray-800">
+                <div>
+                    <p class="text-[10px] uppercase tracking-widest text-gray-400 mb-1">Repos</p>
+                    <p id="repos" class="text-xl font-bold text-blue-400"></p>
+                </div>
+                <div>
+                    <p class="text-[10px] uppercase tracking-widest text-gray-400 mb-1">Followers</p>
+                    <p id="followers" class="text-xl font-bold text-blue-400"></p>
+                </div>
+                <div>
+                    <p class="text-[10px] uppercase tracking-widest text-gray-400 mb-1">Following</p>
+                    <p id="following" class="text-xl font-bold text-blue-400"></p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-4 text-sm text-gray-300">
+                <p id="location"></p>
+                <p id="twitter"></p>
+            </div>
+        </main>
+        
+        <p id="error-msg" class="text-red-400 text-center mt-6 font-medium hidden">⚠️ User not found!</p>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
